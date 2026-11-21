@@ -9,6 +9,13 @@ export const LanguageContext = createContext<{
 
 const german: Record<string, string> = {
   ...pageTranslations,
+  "DANSA on Instagram": "DANSA auf Instagram",
+  "Find your rhythm.": "Finde deinen Rhythmus.",
+  "Past events": "Vergangene Events",
+  "Original flyers from past nights featuring DANSA’s DJ Eddy.":
+    "Originalflyer von vergangenen Events mit DANSA-Mitglied DJ Eddy.",
+  "Featuring DJ Eddy": "Mit DJ Eddy",
+  "Meet DJ Eddy": "DJ Eddy kennenlernen",
   "Event Organizer / Lead in Tech & Sound": "Eventorganisation / Lead in Tech & Sound",
   "Event Organizer / Creative Direction": "Eventorganisation / Kreative Leitung",
   "Event Organizer / Community & Culture": "Eventorganisation / Community & Kultur",

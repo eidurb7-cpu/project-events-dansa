@@ -32,12 +32,21 @@ import {
 } from "react"
 
 import { artistStories, type ArtistStory } from "./stories"
+import { djEddyStory } from "./djEddyStory"
 
 import { ArtistFeature } from "./ArtistFeature"
 
 import { usePageMetadata } from "./usePageMetadata"
 
 const A = "/assets/"
+const DJ_EDDY_INSTAGRAM_HANDLE = "eddythedeejay"
+
+const dansaInstagramAccounts = [
+  { label: "DANSA", handle: "dansa.events" },
+  { label: "Charts", handle: "dansa.charts" },
+  { label: "Afrobeats", handle: "dansa.afrobeats" },
+  { label: "DJ Eddy", handle: DJ_EDDY_INSTAGRAM_HANDLE },
+]
 
 type Artist = {
   slug: string
@@ -103,9 +112,9 @@ const artists: Artist[] = [
 
     teamRole: "Event Organizer / Lead in Tech & Sound",
 
-    handle: "@eddythedeejay",
+    handle: `@${DJ_EDDY_INSTAGRAM_HANDLE}`,
 
-    instagram: "https://www.instagram.com/eddythedeejay/",
+    instagram: `https://www.instagram.com/${DJ_EDDY_INSTAGRAM_HANDLE}/`,
 
     bookingEmail: "djeddybookings@gmail.com",
 
@@ -286,6 +295,8 @@ function Header() {
   const nav = [
     [t("Home"), "/"],
 
+    [t("Events"), "/events"],
+
     [t("The Team"), "/lineup"],
 
     [t("Gallery"), "/gallery"],
@@ -388,6 +399,7 @@ function Footer() {
         </div>
         <div>
           <p className="eyebrow">{t("Explore")}</p>
+          <Link to="/events">{t("Events")}</Link>
           <Link to="/lineup">{t("The Team")}</Link>
           <Link to="/gallery">{t("Gallery")}</Link>
           <Link to="/stories">{t("Stories")}</Link>
@@ -469,6 +481,28 @@ function Home() {
             </Link>
           </div>
         </div>
+      </section>
+      <section className="band bg-(--lav)" aria-labelledby="dansa-instagram">
+        <p className="eyebrow blue">{t("DANSA on Instagram")}</p>
+        <h2 id="dansa-instagram">{t("Find your rhythm.")}</h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {dansaInstagramAccounts.map(({ label, handle }) => (
+            <li key={handle}>
+              <a
+                href={`https://www.instagram.com/${handle}/`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex h-full items-center justify-between gap-3 bg-(--cream) px-4 py-4 hover:bg-(--lime) focus-visible:bg-(--lime) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--blue)"
+              >
+                <span>
+                  <span className="block text-lg font-bold">{t(label)}</span>
+                  <span className="block text-sm text-(--blue)">@{handle}</span>
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
       <GalleryHighlights />
       <section className="split">
@@ -1057,6 +1091,61 @@ function PageHero({
   )
 }
 
+function Events() {
+  const t = useTranslation()
+  const { language } = useContext(LanguageContext)
+  const title = t("Past events")
+  const description = t("Original flyers from past nights featuring DANSA’s DJ Eddy.")
+  const dateFormat = new Intl.DateTimeFormat(language === "de" ? "de-DE" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+
+  usePageMetadata(`${title} | DANSA`, description)
+
+  return (
+    <Shell>
+      <PageHero eyebrow={t("DANSA Events")} title={title} text={description} />
+      <section className="band bg-(--lav)" aria-labelledby="past-event-lineup">
+        <h2 id="past-event-lineup">{t("Featuring DJ Eddy")}</h2>
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {djEddyStory.appearances?.map((appearance) => (
+            <li key={appearance.image} className="flex min-w-0 flex-col bg-(--cream)">
+              <SiteImage
+                src={A + appearance.image}
+                alt={appearance.alt[language]}
+                className="aspect-[4/5] w-full bg-(--ink) object-contain"
+                sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
+              />
+              <div className="flex flex-1 flex-col items-start gap-3 p-5">
+                <time className="text-sm font-bold text-(--blue)" dateTime={appearance.date}>
+                  {dateFormat.format(new Date(`${appearance.date}T12:00:00Z`))}
+                </time>
+                <h3>{appearance.title}</h3>
+                <p>{appearance.venue}</p>
+                <a
+                  className="text-link mt-auto pt-2"
+                  href={A + appearance.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${t("View original flyer")} (${appearance.title})`}
+                >
+                  {t("View original flyer")} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <Link to="/artists/dj-eddy" className="text-link mt-7 inline-block">
+          {t("Meet DJ Eddy")} <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+    </Shell>
+  )
+}
+
 function Gallery() {
   const t = useTranslation()
 
@@ -1617,7 +1706,8 @@ export default function App() {
   else if (story) page = <StoryPage story={story} />
   else if (path === "/stories") page = <Stories />
   else if (path === "/") page = <Home />
-  else if (path === "/events" || path.startsWith("/events/")) page = <Gallery />
+  else if (path === "/events") page = <Events />
+  else if (path.startsWith("/events/")) page = <Gallery />
   else if (path === "/lineup") page = <Lineup />
   else if (path === "/gallery") page = <Gallery />
   else if (path === "/about") page = <About />

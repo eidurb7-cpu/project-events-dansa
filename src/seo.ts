@@ -15,6 +15,7 @@ const people = [
 
 export const sitePages: { path: string; title: string; description: string; noindex?: boolean }[] = [
   { path: "/", title: "DANSA | Music, Culture & Events in Berlin", description: SITE_DESCRIPTION },
+  { path: "/events", title: "Past Events | DANSA", description: "Explore dates, venues and original flyers from past nights featuring DANSA’s DJ Eddy." },
   { path: "/lineup", title: "The Team | DANSA DJs, Artists & Event Organizers", description: "Meet the DANSA team: Larry, Julius, DJ Eddy, Ice Boy Africa and D Ukingo. DJs, artists and event organizers bringing music, culture and people together." },
   { path: "/gallery", title: "Gallery | DANSA Music & Nightlife Inspiration", description: "Explore DANSA's visual mood gallery: dancefloors, people, music and shared energy. A selection of nightlife photography that inspires the collective." },
   { path: "/stories", title: "Artist Stories | The People Behind DANSA", description: "Read the individual stories of Larry, Julius, DJ Eddy, Ice Boy Africa and D Ukingo. Discover their music, creative work and roles within DANSA." },
@@ -27,6 +28,7 @@ export const sitePages: { path: string; title: string; description: string; noin
 
 const germanPages: Record<string, { title: string; description: string }> = {
   "/": { title: "DANSA | Musik, Kultur & Events in Berlin", description: "DANSA ist ein unabhängiges Musik- und Eventkollektiv aus Berlin. Lerne unsere DJs, Artists und Eventorganisatoren kennen und entdecke die Galerie." },
+  "/events": { title: "Vergangene Events | DANSA", description: "Entdecke Termine, Veranstaltungsorte und Originalflyer vergangener Events mit DANSA-Mitglied DJ Eddy." },
   "/lineup": { title: "Das Team | DANSA DJs, Artists & Eventorganisation", description: "Lerne Larry, Julius, DJ Eddy, Ice Boy Africa und D Ukingo kennen: das Team hinter Musik, Kultur und Veranstaltungsorganisation bei DANSA." },
   "/gallery": { title: "Galerie | Musik & Nachtleben bei DANSA", description: "Entdecke die visuelle Welt von DANSA: Menschen, Tanzflächen und gemeinsame Energie. Eine Auswahl inspirierender Nachtleben-Fotografie." },
   "/stories": { title: "Artist-Geschichten | Die Menschen hinter DANSA", description: "Lies die Geschichten von Larry, Julius, DJ Eddy, Ice Boy Africa und D Ukingo. Entdecke ihre Musik, kreative Arbeit und Aufgaben bei DANSA." },
@@ -43,7 +45,7 @@ const germanPages: Record<string, { title: string; description: string }> = {
 
 export function getPageSeo(pathname: string, language: "en" | "de" = "en") {
   const path = pathname.replace(/\/+$/, "") || "/"
-  const canonicalPath = path === "/events" || path.startsWith("/events/") ? "/gallery" : path
+  const canonicalPath = path.startsWith("/events/") ? "/gallery" : path
   const page = sitePages.find(page => page.path === canonicalPath)
   return {
     ...(page ?? { path: canonicalPath, title: language === "de" ? "Seite nicht gefunden | DANSA" : "Page Not Found | DANSA", description: language === "de" ? "Diese Seite wurde nicht gefunden. Entdecke das Team, die Galerie und die Geschichten von DANSA." : "This page could not be found. Explore the DANSA team, gallery and artist stories.", noindex: true }),

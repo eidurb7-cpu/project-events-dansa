@@ -39,13 +39,18 @@ import { ArtistFeature } from "./ArtistFeature"
 import { usePageMetadata } from "./usePageMetadata"
 
 const A = "/assets/"
-const DJ_EDDY_INSTAGRAM_HANDLE = "eddythedeejay"
 
 const dansaInstagramAccounts = [
   { label: "DANSA", handle: "dansa.events" },
   { label: "Charts", handle: "dansa.charts" },
   { label: "Afrobeats", handle: "dansa.afrobeats" },
-  { label: "DJ Eddy", handle: DJ_EDDY_INSTAGRAM_HANDLE },
+]
+
+const pastAppearances = djEddyStory.appearances ?? []
+const amaBenzPastEvents = [
+  "City Dance Festival 2026",
+  "Afro & Amapiano Open Air in Ludwigsburg",
+  "AmaBenz at mein SCHLOSSPLATZ",
 ]
 
 type Artist = {
@@ -112,9 +117,9 @@ const artists: Artist[] = [
 
     teamRole: "Event Organizer / Lead in Tech & Sound",
 
-    handle: `@${DJ_EDDY_INSTAGRAM_HANDLE}`,
+    handle: "@eddythedeejay",
 
-    instagram: `https://www.instagram.com/${DJ_EDDY_INSTAGRAM_HANDLE}/`,
+    instagram: "https://www.instagram.com/eddythedeejay/",
 
     bookingEmail: "djeddybookings@gmail.com",
 
@@ -485,7 +490,7 @@ function Home() {
       <section className="band bg-(--lav)" aria-labelledby="dansa-instagram">
         <p className="eyebrow blue">{t("DANSA on Instagram")}</p>
         <h2 id="dansa-instagram">{t("Find your rhythm.")}</h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-3">
           {dansaInstagramAccounts.map(({ label, handle }) => (
             <li key={handle}>
               <a
@@ -504,7 +509,19 @@ function Home() {
           ))}
         </ul>
       </section>
-      <GalleryHighlights />
+      <section aria-labelledby="home-event-highlights">
+        <p className="eyebrow blue">{t("Event highlights")}</p>
+        <h2 id="home-event-highlights">{t("DANSA Events")}</h2>
+        <PastEventCards appearances={pastAppearances.slice(0, 2)} featured />
+        <div className="mt-6 flex flex-wrap items-center gap-5">
+          <Link to="/events" className="button blue-button">
+            {t("View all past events")} <span aria-hidden="true">↗</span>
+          </Link>
+          <Link to="/events#amabenz-events" className="text-link">
+            {t("AmaBenz Stuttgart events")} <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
       <section className="split">
         <SiteImage
           className="dansa-people-photo"
@@ -552,6 +569,7 @@ function Home() {
           ))}
         </div>
       </section>
+      <GalleryHighlights />
       <StoriesPreview />
       <Cta />
     </Shell>
@@ -1091,11 +1109,15 @@ function PageHero({
   )
 }
 
-function Events() {
+function PastEventCards({
+  appearances,
+  featured = false,
+}: {
+  appearances: NonNullable<ArtistStory["appearances"]>
+  featured?: boolean
+}) {
   const t = useTranslation()
   const { language } = useContext(LanguageContext)
-  const title = t("Past events")
-  const description = t("Original flyers from past nights featuring DANSA’s DJ Eddy.")
   const dateFormat = new Intl.DateTimeFormat(language === "de" ? "de-DE" : "en-GB", {
     day: "numeric",
     month: "long",
@@ -1103,44 +1125,69 @@ function Events() {
     timeZone: "UTC",
   })
 
+  return (
+    <ul className={`mt-8 grid gap-5 sm:grid-cols-2 ${featured ? "max-w-4xl" : "xl:grid-cols-4"}`}>
+      {appearances.map((appearance) => (
+        <li key={appearance.image} className="flex min-w-0 flex-col bg-(--lav)">
+          <SiteImage
+            src={A + appearance.image}
+            alt={appearance.alt[language]}
+            className="aspect-[4/5] max-h-96 w-full bg-(--ink) object-contain"
+            sizes={featured ? "(max-width: 639px) 100vw, 27rem" : "(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"}
+          />
+          <div className="flex flex-1 flex-col items-start gap-3 p-5">
+            <time className="text-sm font-bold text-(--blue)" dateTime={appearance.date}>
+              {dateFormat.format(new Date(`${appearance.date}T12:00:00Z`))}
+            </time>
+            <h3>{appearance.title}</h3>
+            <p>{appearance.venue}</p>
+            <a
+              className="text-link mt-auto pt-2"
+              href={A + appearance.image}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${t("View original flyer")} (${appearance.title})`}
+            >
+              {t("View original flyer")} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Events() {
+  const t = useTranslation()
+  const title = t("DANSA Events")
+  const description = t("Past events with artists from the DANSA team, plus highlights from AmaBenz Stuttgart.")
+
   usePageMetadata(`${title} | DANSA`, description)
 
   return (
     <Shell>
-      <PageHero eyebrow={t("DANSA Events")} title={title} text={description} />
-      <section className="band bg-(--lav)" aria-labelledby="past-event-lineup">
-        <h2 id="past-event-lineup">{t("Featuring DJ Eddy")}</h2>
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {djEddyStory.appearances?.map((appearance) => (
-            <li key={appearance.image} className="flex min-w-0 flex-col bg-(--cream)">
-              <SiteImage
-                src={A + appearance.image}
-                alt={appearance.alt[language]}
-                className="aspect-[4/5] w-full bg-(--ink) object-contain"
-                sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
-              />
-              <div className="flex flex-1 flex-col items-start gap-3 p-5">
-                <time className="text-sm font-bold text-(--blue)" dateTime={appearance.date}>
-                  {dateFormat.format(new Date(`${appearance.date}T12:00:00Z`))}
-                </time>
-                <h3>{appearance.title}</h3>
-                <p>{appearance.venue}</p>
-                <a
-                  className="text-link mt-auto pt-2"
-                  href={A + appearance.image}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${t("View original flyer")} (${appearance.title})`}
-                >
-                  {t("View original flyer")} <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+      <PageHero eyebrow={t("Event archive")} title={title} text={description} />
+      <section className="band" aria-labelledby="past-event-lineup">
+        <h2 id="past-event-lineup">{t("Past events")}</h2>
+        <PastEventCards appearances={pastAppearances} />
+      </section>
+      <section className="band bg-(--lav)" aria-labelledby="amabenz-events">
+        <h2 id="amabenz-events" className="scroll-mt-24">{t("AmaBenz Stuttgart events")}</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+          {amaBenzPastEvents.map((event) => (
+            <li key={event} className="bg-(--cream) p-5">
+              <h3>{event}</h3>
             </li>
           ))}
         </ul>
-        <Link to="/artists/dj-eddy" className="text-link mt-7 inline-block">
-          {t("Meet DJ Eddy")} <span aria-hidden="true">↗</span>
-        </Link>
+        <a
+          href="https://amabenzstuttgart.de/amapiano-events"
+          target="_blank"
+          rel="noreferrer"
+          className="text-link mt-6 inline-block"
+        >
+          {t("Explore the AmaBenz event archive")} <span aria-hidden="true">↗</span>
+        </a>
       </section>
     </Shell>
   )

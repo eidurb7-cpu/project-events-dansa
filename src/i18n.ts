@@ -12,10 +12,13 @@ const german: Record<string, string> = {
   "DANSA on Instagram": "DANSA auf Instagram",
   "Find your rhythm.": "Finde deinen Rhythmus.",
   "Past events": "Vergangene Events",
-  "Original flyers from past nights featuring DANSA’s DJ Eddy.":
-    "Originalflyer von vergangenen Events mit DANSA-Mitglied DJ Eddy.",
-  "Featuring DJ Eddy": "Mit DJ Eddy",
-  "Meet DJ Eddy": "DJ Eddy kennenlernen",
+  "Event highlights": "Event-Highlights",
+  "Event archive": "Eventarchiv",
+  "View all past events": "Alle vergangenen Events ansehen",
+  "Past events with artists from the DANSA team, plus highlights from AmaBenz Stuttgart.":
+    "Vergangene Events mit Artists aus dem DANSA-Team und Highlights von AmaBenz Stuttgart.",
+  "AmaBenz Stuttgart events": "Events von AmaBenz Stuttgart",
+  "Explore the AmaBenz event archive": "Das AmaBenz-Eventarchiv entdecken",
   "Event Organizer / Lead in Tech & Sound": "Eventorganisation / Lead in Tech & Sound",
   "Event Organizer / Creative Direction": "Eventorganisation / Kreative Leitung",
   "Event Organizer / Community & Culture": "Eventorganisation / Community & Kultur",

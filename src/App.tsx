@@ -40,6 +40,11 @@ import { usePageMetadata } from "./usePageMetadata"
 
 const A = "/assets/"
 
+const upcomingEventPosts = [
+  "https://www.instagram.com/p/Dg2hgrqAjoJ/",
+  "https://www.instagram.com/p/Dg2mlvyghL0/",
+] as const
+
 const dansaInstagramAccounts = [
   { label: "DANSA", handle: "dansa.events" },
   { label: "Charts", handle: "dansa.charts" },
@@ -444,6 +449,71 @@ function Shell({ children }: { children: React.ReactNode }) {
   )
 }
 
+function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean }) {
+  const t = useTranslation()
+
+  return (
+    <aside
+      aria-labelledby="upcoming-event-title"
+      className="bg-linear-to-br from-[#360609] to-[#740c12] px-[4vw] py-8 text-(--cream) max-[760px]:px-5 sm:py-12"
+    >
+      <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-12">
+        <div>
+          <p className="mb-3 text-xs font-bold tracking-widest text-(--lime) uppercase">
+            {t("Upcoming event")} · DANSA × MIRAJ
+          </p>
+          <p id="upcoming-event-title" className="max-w-[9ch] text-[clamp(2.7rem,8vw,7.5rem)] leading-[.9] font-black tracking-tight uppercase">
+            Save Me a Dance
+          </p>
+          <p className="mt-5 text-lg font-bold text-(--lime)">
+            <time dateTime="2026-12-26T22:00:00+01:00">{t("Saturday, 26 December 2026 · 22:00")}</time>
+          </p>
+          <p className="mt-1 text-lg font-bold">Miraj Lounge · Würzburg</p>
+          <p className="mt-4 leading-relaxed">
+            DJ Eddy · DJ Rumbafinger<br />
+            Afrobeats · Dancehall · Latin
+          </p>
+          {showBooking ? (
+            <div className="mt-4 space-y-1">
+              <p>Innere Aumühlstraße 7, 97076 Würzburg</p>
+              <p>{t("Tickets at the door or on Eventbrite")}</p>
+              <p>
+                {t("VIP table reservations")} · <a className="underline underline-offset-4" href="tel:+4915212049767">+49 1521 2049767</a>
+              </p>
+            </div>
+          ) : null}
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {showBooking ? (
+              <a className="button bg-(--lime) text-(--ink) hover:bg-(--cream)" href={upcomingEventPosts[0]} target="_blank" rel="noreferrer">
+                {t("View event on Instagram")} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <Link to="/events" className="button bg-(--lime) text-(--ink) hover:bg-(--cream)">
+                {t("Event details")} <span aria-hidden="true">↗</span>
+              </Link>
+            )}
+            <a
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold underline underline-offset-4"
+              href={showBooking ? upcomingEventPosts[1] : upcomingEventPosts[0]}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t(showBooking ? "View second post" : "View event on Instagram")} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <SiteImage
+          src={A + "save-me-a-dance-flyer.webp"}
+          alt={t("Save Me a Dance event flyer")}
+          sizes="(max-width: 459px) 90vw, 420px"
+          fetchPriority="high"
+          className="mx-auto h-auto w-full max-w-[420px] border border-white/20 shadow-2xl"
+        />
+      </div>
+    </aside>
+  )
+}
+
 function Home() {
   const t = useTranslation()
 
@@ -457,6 +527,7 @@ function Home() {
 
   return (
     <Shell>
+      <UpcomingEventSpotlight />
       <section className="hero">
         <div className="hero-title-row">
           <div className="hero-word">DANSA</div>
@@ -466,7 +537,6 @@ function Home() {
           <SiteImage
             src={A + "b41fd.png"}
             alt={t("Crowd dancing together")}
-            fetchPriority="high"
           />
           <div>
             <h1>
@@ -1160,13 +1230,14 @@ function PastEventCards({
 function Events() {
   const t = useTranslation()
   const title = t("DANSA Events")
-  const description = t("Past events with artists from the DANSA team, plus highlights from AmaBenz Stuttgart.")
+  const description = t("Find our upcoming event and revisit past nights with the DANSA team and AmaBenz Stuttgart.")
 
   usePageMetadata(`${title} | DANSA`, description)
 
   return (
     <Shell>
-      <PageHero eyebrow={t("Event archive")} title={title} text={description} />
+      <UpcomingEventSpotlight showBooking />
+      <PageHero eyebrow={t("Event highlights")} title={title} text={description} />
       <section className="band" aria-labelledby="past-event-lineup">
         <h2 id="past-event-lineup">{t("Past events")}</h2>
         <PastEventCards appearances={pastAppearances} />

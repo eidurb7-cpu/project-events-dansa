@@ -15,7 +15,7 @@ const people = [
 
 export const sitePages: { path: string; title: string; description: string; noindex?: boolean }[] = [
   { path: "/", title: "DANSA | Music, Culture & Events in Berlin", description: SITE_DESCRIPTION },
-  { path: "/events", title: "DANSA Events | Past Events & Highlights", description: "Explore original flyers and dates from past events featuring the DANSA team, plus highlights from AmaBenz Stuttgart." },
+  { path: "/events", title: "Save Me a Dance | DANSA Events", description: "DANSA × MIRAJ presents Save Me a Dance on 26 December 2026 at 22:00 at Miraj Lounge in Würzburg, with DJ Eddy and DJ Rumbafinger." },
   { path: "/lineup", title: "The Team | DANSA DJs, Artists & Event Organizers", description: "Meet the DANSA team: Larry, Julius, DJ Eddy, Ice Boy Africa and D Ukingo. DJs, artists and event organizers bringing music, culture and people together." },
   { path: "/gallery", title: "Gallery | DANSA Music & Nightlife Inspiration", description: "Explore DANSA's visual mood gallery: dancefloors, people, music and shared energy. A selection of nightlife photography that inspires the collective." },
   { path: "/stories", title: "Artist Stories | The People Behind DANSA", description: "Read the individual stories of Larry, Julius, DJ Eddy, Ice Boy Africa and D Ukingo. Discover their music, creative work and roles within DANSA." },
@@ -28,7 +28,7 @@ export const sitePages: { path: string; title: string; description: string; noin
 
 const germanPages: Record<string, { title: string; description: string }> = {
   "/": { title: "DANSA | Musik, Kultur & Events in Berlin", description: "DANSA ist ein unabhängiges Musik- und Eventkollektiv aus Berlin. Lerne unsere DJs, Artists und Eventorganisatoren kennen und entdecke die Galerie." },
-  "/events": { title: "DANSA Events | Vergangene Events & Highlights", description: "Entdecke Originalflyer und Termine vergangener Events mit dem DANSA-Team sowie Highlights von AmaBenz Stuttgart." },
+  "/events": { title: "Save Me a Dance | DANSA Events", description: "DANSA × MIRAJ präsentiert Save Me a Dance am 26. Dezember 2026 um 22:00 Uhr in der Miraj Lounge in Würzburg mit DJ Eddy und DJ Rumbafinger." },
   "/lineup": { title: "Das Team | DANSA DJs, Artists & Eventorganisation", description: "Lerne Larry, Julius, DJ Eddy, Ice Boy Africa und D Ukingo kennen: das Team hinter Musik, Kultur und Veranstaltungsorganisation bei DANSA." },
   "/gallery": { title: "Galerie | Musik & Nachtleben bei DANSA", description: "Entdecke die visuelle Welt von DANSA: Menschen, Tanzflächen und gemeinsame Energie. Eine Auswahl inspirierender Nachtleben-Fotografie." },
   "/stories": { title: "Artist-Geschichten | Die Menschen hinter DANSA", description: "Lies die Geschichten von Larry, Julius, DJ Eddy, Ice Boy Africa und D Ukingo. Entdecke ihre Musik, kreative Arbeit und Aufgaben bei DANSA." },

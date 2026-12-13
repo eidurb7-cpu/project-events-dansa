@@ -10,7 +10,7 @@
       "state": "ACTIVE",
       "hexBackgroundColor": "#30060A",
       "logo": {
-        "sourceUri": { "uri": "https://www.dansa.city/assets/dansa-wallet-logo.png" },
+        "sourceUri": { "uri": "https://www.dansa.city/assets/save-me-a-dance-wallet-logo.png" },
         "contentDescription": {
           "defaultValue": { "language": "en-US", "value": "DANSA logo" }
         }

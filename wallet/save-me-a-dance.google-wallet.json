@@ -1,51 +1,106 @@
 {
-  "genericClasses": [
-    { "id": "ISSUER_ID.dansa_event_cards" }
-  ],
-  "genericObjects": [
+  "loyaltyClasses": [
     {
-      "id": "ISSUER_ID.save_me_a_dance_20261226",
-      "classId": "ISSUER_ID.dansa_event_cards",
-      "genericType": "GENERIC_OTHER",
-      "state": "ACTIVE",
-      "hexBackgroundColor": "#30060A",
-      "logo": {
-        "sourceUri": { "uri": "https://www.dansa.city/assets/save-me-a-dance-wallet-logo.png" },
+      "id": "ISSUER_ID.dansa_save_me_a_dance",
+      "issuerName": "DANSA EVENTS",
+      "programName": "Save Me a Dance",
+      "reviewStatus": "DRAFT",
+      "multipleDevicesAndHoldersAllowedStatus": "MULTIPLE_HOLDERS",
+      "countryCode": "DE",
+      "programLogo": {
+        "sourceUri": {
+          "uri": "https://www.dansa.city/assets/save-me-a-dance-wallet-logo.png"
+        },
         "contentDescription": {
-          "defaultValue": { "language": "en-US", "value": "DANSA logo" }
+          "defaultValue": {
+            "language": "en-US",
+            "value": "DANSA logo"
+          }
         }
       },
-      "cardTitle": {
-        "defaultValue": { "language": "en-US", "value": "DANSA × MIRAJ" }
+      "heroImage": {
+        "sourceUri": {
+          "uri": "https://www.dansa.city/assets/save-me-a-dance-wallet-hero.png"
+        },
+        "contentDescription": {
+          "defaultValue": {
+            "language": "en-US",
+            "value": "Save Me a Dance event flyer"
+          }
+        }
       },
-      "header": {
-        "defaultValue": { "language": "en-US", "value": "Save Me a Dance" }
+      "hexBackgroundColor": "#30060A",
+      "homepageUri": {
+        "uri": "https://www.dansa.city/",
+        "description": "DANSA homepage"
       },
-      "subheader": {
-        "defaultValue": { "language": "en-US", "value": "26 December 2026 · 22:00 CET" },
-        "translatedValues": [{ "language": "de-DE", "value": "26. Dezember 2026 · 22:00 Uhr" }]
-      },
+      "enableSmartTap": false,
       "textModulesData": [
         {
-          "id": "row2left",
+          "id": "when",
+          "header": "When",
+          "body": "26 December 2026 · 22:00 CET",
+          "localizedHeader": {
+            "defaultValue": {
+              "language": "en-US",
+              "value": "When"
+            },
+            "translatedValues": [
+              {
+                "language": "de-DE",
+                "value": "Datum"
+              }
+            ]
+          },
+          "localizedBody": {
+            "defaultValue": {
+              "language": "en-US",
+              "value": "26 December 2026 · 22:00 CET"
+            },
+            "translatedValues": [
+              {
+                "language": "de-DE",
+                "value": "26. Dezember 2026 · 22:00 Uhr"
+              }
+            ]
+          }
+        },
+        {
+          "id": "venue",
           "header": "Venue",
           "localizedHeader": {
-            "defaultValue": { "language": "en-US", "value": "Venue" },
-            "translatedValues": [{ "language": "de-DE", "value": "Veranstaltungsort" }]
+            "defaultValue": {
+              "language": "en-US",
+              "value": "Venue"
+            },
+            "translatedValues": [
+              {
+                "language": "de-DE",
+                "value": "Veranstaltungsort"
+              }
+            ]
           },
           "body": "Miraj Lounge\nInnere Aumühlstraße 7\n97076 Würzburg"
         },
         {
-          "id": "row2right",
+          "id": "lineup",
           "header": "Line-up",
           "body": "DJ Eddy\nDJ Rumbafinger"
         },
         {
-          "id": "row3left",
+          "id": "music",
           "header": "Music",
           "localizedHeader": {
-            "defaultValue": { "language": "en-US", "value": "Music" },
-            "translatedValues": [{ "language": "de-DE", "value": "Musik" }]
+            "defaultValue": {
+              "language": "en-US",
+              "value": "Music"
+            },
+            "translatedValues": [
+              {
+                "language": "de-DE",
+                "value": "Musik"
+              }
+            ]
           },
           "body": "Afrobeats · Dancehall · Latin"
         }
@@ -57,8 +112,16 @@
             "uri": "https://www.dansa.city/events",
             "description": "Event details",
             "localizedDescription": {
-              "defaultValue": { "language": "en-US", "value": "Event details" },
-              "translatedValues": [{ "language": "de-DE", "value": "Eventdetails" }]
+              "defaultValue": {
+                "language": "en-US",
+                "value": "Event details"
+              },
+              "translatedValues": [
+                {
+                  "language": "de-DE",
+                  "value": "Eventdetails"
+                }
+              ]
             }
           },
           {
@@ -66,12 +129,27 @@
             "uri": "https://www.dansa.city/assets/save-me-a-dance-flyer.webp",
             "description": "View flyer",
             "localizedDescription": {
-              "defaultValue": { "language": "en-US", "value": "View flyer" },
-              "translatedValues": [{ "language": "de-DE", "value": "Flyer ansehen" }]
+              "defaultValue": {
+                "language": "en-US",
+                "value": "View flyer"
+              },
+              "translatedValues": [
+                {
+                  "language": "de-DE",
+                  "value": "Flyer ansehen"
+                }
+              ]
             }
           }
         ]
       }
+    }
+  ],
+  "loyaltyObjects": [
+    {
+      "id": "ISSUER_ID.dansa_save_me_a_dance_20261226",
+      "classId": "ISSUER_ID.dansa_save_me_a_dance",
+      "state": "ACTIVE"
     }
   ]
 }

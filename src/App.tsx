@@ -501,9 +501,15 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
                 <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={upcomingEventGoogleCalendarUrl}>
                   {t("Google Calendar")}
                 </a>
-                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={`${import.meta.env.BASE_URL}save-me-a-dance.ics`}>
-                  Apple Calendar / Outlook (.ics)
+                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href="webcal://www.dansa.city/save-me-a-dance.ics">
+                  {t("Apple Calendar (subscribe)")}
                 </a>
+                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={`${import.meta.env.BASE_URL}save-me-a-dance.ics`}>
+                  {t("Calendar file (.ics)")}
+                </a>
+                <p className="max-w-56 px-3 py-2 text-xs">
+                  {t("If Apple Calendar doesn’t open on iPhone or iPad, open this page in Safari.")}
+                </p>
               </div>
             </details>
             {showBooking ? (

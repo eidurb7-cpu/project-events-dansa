@@ -45,6 +45,16 @@ const upcomingEventPosts = [
   "https://www.instagram.com/p/Dg2mlvyghL0/",
 ] as const
 
+const upcomingEventGoogleCalendarUrl = `https://calendar.google.com/calendar/r/eventedit?${new URLSearchParams({
+  action: "TEMPLATE",
+  text: "DANSA × MIRAJ: Save Me a Dance",
+  dates: "20261226T210000Z/20261226T220000Z",
+  stz: "Europe/Berlin",
+  etz: "Europe/Berlin",
+  location: "Miraj Lounge, Innere Aumühlstraße 7, 97076 Würzburg",
+  details: "DJ Eddy and DJ Rumbafinger. Afrobeats, Dancehall and Latin. The end time is a calendar placeholder.\n\nhttps://www.dansa.city/events",
+})}`
+
 const dansaInstagramAccounts = [
   { label: "DANSA", handle: "dansa.events" },
   { label: "Charts", handle: "dansa.charts" },
@@ -483,9 +493,19 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
             </div>
           ) : null}
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a className="button bg-(--lime) text-(--ink) hover:bg-(--cream)" href={`${import.meta.env.BASE_URL}save-me-a-dance.ics`} download>
-              {t("Add to calendar")} <span aria-hidden="true">↓</span>
-            </a>
+            <details className="relative">
+              <summary className="button cursor-pointer list-none bg-(--lime) text-(--ink) hover:bg-(--cream) [&::-webkit-details-marker]:hidden">
+                {t("Add to calendar")} <span aria-hidden="true">▾</span>
+              </summary>
+              <div className="absolute left-0 top-full z-20 mt-2 w-max rounded-md bg-(--cream) p-1 text-(--ink) shadow-lg">
+                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={upcomingEventGoogleCalendarUrl}>
+                  {t("Google Calendar")}
+                </a>
+                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={`${import.meta.env.BASE_URL}save-me-a-dance.ics`}>
+                  Apple Calendar / Outlook (.ics)
+                </a>
+              </div>
+            </details>
             {showBooking ? (
               <a className="button bg-(--lime) text-(--ink) hover:bg-(--cream)" href={upcomingEventPosts[0]} target="_blank" rel="noreferrer">
                 {t("View event on Instagram")} <span aria-hidden="true">↗</span>

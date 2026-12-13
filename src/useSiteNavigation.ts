@@ -46,6 +46,7 @@ export function useSiteNavigation() {
       if (
         !link ||
         link.hasAttribute("download") ||
+        link.hasAttribute("data-native-navigation") ||
         (link.target && link.target !== "_self")
       )
         return

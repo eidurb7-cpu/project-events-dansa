@@ -505,7 +505,7 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
                 <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href="webcal://www.dansa.city/save-me-a-dance.ics">
                   {t("Apple Calendar (subscribe)")}
                 </a>
-                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={`${import.meta.env.BASE_URL}save-me-a-dance.ics`}>
+                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={`${import.meta.env.BASE_URL}save-me-a-dance.ics`} data-native-navigation="">
                   {t("Calendar file (.ics)")}
                 </a>
                 <p className="max-w-56 px-3 py-2 text-xs">
@@ -513,7 +513,7 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
                 </p>
               </div>
             </details>
-            <a className="inline-flex max-w-full items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lime)" href="/api/google-wallet">
+            <a className="inline-flex max-w-full items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lime)" href="/api/google-wallet" data-native-navigation="">
               <img src={A + `add-to-google-wallet-${language}.svg`} alt={t("Add to Google Wallet")} width={199} height={55} />
             </a>
             {showBooking ? (

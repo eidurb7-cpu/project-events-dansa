@@ -24,9 +24,6 @@ const german: Record<string, string> = {
     "Falls sich Apple Kalender auf dem iPhone oder iPad nicht öffnet, öffne diese Seite in Safari.",
   "Save Me a Dance event flyer": "Flyer zum Event Save Me a Dance",
   "Tickets at the door or on Eventbrite": "Tickets an der Abendkasse oder über Eventbrite",
-  "Open my Eventbrite tickets": "Meine Eventbrite-Tickets öffnen",
-  "Open your Eventbrite ticket in your phone’s browser, then tap Add to Wallet below the QR code to save it to Google Wallet or Apple Wallet.":
-    "Öffne dein Eventbrite-Ticket im Browser deines Smartphones und tippe unter dem QR-Code auf „Zu Wallet hinzufügen“, um es in Google Wallet oder Apple Wallet zu speichern.",
   "VIP table reservations": "VIP-Tischreservierungen",
   "View event on Instagram": "Event auf Instagram ansehen",
   "View second post": "Zweiten Beitrag ansehen",

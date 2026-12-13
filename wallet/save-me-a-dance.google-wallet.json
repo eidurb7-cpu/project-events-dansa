@@ -1,0 +1,77 @@
+{
+  "genericClasses": [
+    { "id": "ISSUER_ID.dansa_event_cards" }
+  ],
+  "genericObjects": [
+    {
+      "id": "ISSUER_ID.save_me_a_dance_20261226",
+      "classId": "ISSUER_ID.dansa_event_cards",
+      "genericType": "GENERIC_OTHER",
+      "state": "ACTIVE",
+      "hexBackgroundColor": "#30060A",
+      "logo": {
+        "sourceUri": { "uri": "https://www.dansa.city/assets/dansa-wallet-logo.png" },
+        "contentDescription": {
+          "defaultValue": { "language": "en-US", "value": "DANSA logo" }
+        }
+      },
+      "cardTitle": {
+        "defaultValue": { "language": "en-US", "value": "DANSA × MIRAJ" }
+      },
+      "header": {
+        "defaultValue": { "language": "en-US", "value": "Save Me a Dance" }
+      },
+      "subheader": {
+        "defaultValue": { "language": "en-US", "value": "26 December 2026 · 22:00 CET" },
+        "translatedValues": [{ "language": "de-DE", "value": "26. Dezember 2026 · 22:00 Uhr" }]
+      },
+      "textModulesData": [
+        {
+          "id": "row2left",
+          "header": "Venue",
+          "localizedHeader": {
+            "defaultValue": { "language": "en-US", "value": "Venue" },
+            "translatedValues": [{ "language": "de-DE", "value": "Veranstaltungsort" }]
+          },
+          "body": "Miraj Lounge\nInnere Aumühlstraße 7\n97076 Würzburg"
+        },
+        {
+          "id": "row2right",
+          "header": "Line-up",
+          "body": "DJ Eddy\nDJ Rumbafinger"
+        },
+        {
+          "id": "row3left",
+          "header": "Music",
+          "localizedHeader": {
+            "defaultValue": { "language": "en-US", "value": "Music" },
+            "translatedValues": [{ "language": "de-DE", "value": "Musik" }]
+          },
+          "body": "Afrobeats · Dancehall · Latin"
+        }
+      ],
+      "linksModuleData": {
+        "uris": [
+          {
+            "id": "event",
+            "uri": "https://www.dansa.city/events",
+            "description": "Event details",
+            "localizedDescription": {
+              "defaultValue": { "language": "en-US", "value": "Event details" },
+              "translatedValues": [{ "language": "de-DE", "value": "Eventdetails" }]
+            }
+          },
+          {
+            "id": "flyer",
+            "uri": "https://www.dansa.city/assets/save-me-a-dance-flyer.webp",
+            "description": "View flyer",
+            "localizedDescription": {
+              "defaultValue": { "language": "en-US", "value": "View flyer" },
+              "translatedValues": [{ "language": "de-DE", "value": "Flyer ansehen" }]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -147,3 +147,6 @@
 
 # Store website assets directly so deployment checkouts include the images.
 public/assets/** -filter -diff -merge -text
+
+# iCalendar content lines use CRLF on every platform.
+public/*.ics text eol=crlf

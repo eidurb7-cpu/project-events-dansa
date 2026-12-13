@@ -483,6 +483,9 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
             </div>
           ) : null}
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a className="button bg-(--lime) text-(--ink) hover:bg-(--cream)" href={`${import.meta.env.BASE_URL}save-me-a-dance.ics`} download>
+              {t("Add to calendar")} <span aria-hidden="true">↓</span>
+            </a>
             {showBooking ? (
               <a className="button bg-(--lime) text-(--ink) hover:bg-(--cream)" href={upcomingEventPosts[0]} target="_blank" rel="noreferrer">
                 {t("View event on Instagram")} <span aria-hidden="true">↗</span>

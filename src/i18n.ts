@@ -16,6 +16,7 @@ const german: Record<string, string> = {
   "Upcoming event": "Kommendes Event",
   "Saturday, 26 December 2026 · 22:00": "Samstag, 26. Dezember 2026 · 22:00 Uhr",
   "Event details": "Eventdetails",
+  "Add to calendar": "Zum Kalender hinzufügen",
   "Save Me a Dance event flyer": "Flyer zum Event Save Me a Dance",
   "Tickets at the door or on Eventbrite": "Tickets an der Abendkasse oder über Eventbrite",
   "VIP table reservations": "VIP-Tischreservierungen",

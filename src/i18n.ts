@@ -17,6 +17,8 @@ const german: Record<string, string> = {
   "Saturday, 26 December 2026 · 22:00": "Samstag, 26. Dezember 2026 · 22:00 Uhr",
   "Event details": "Eventdetails",
   "Add to calendar": "Zum Kalender hinzufügen",
+  "Add to Wallet": "Zu Wallet hinzufügen",
+  "Coming soon": "Bald verfügbar",
   "Google Calendar": "Google Kalender",
   "Apple Calendar (subscribe)": "Apple Kalender (abonnieren)",
   "Calendar file (.ics)": "Kalenderdatei (.ics)",

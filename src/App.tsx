@@ -512,6 +512,9 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
                 </p>
               </div>
             </details>
+            <button type="button" className="button cursor-not-allowed! bg-white/10 text-(--cream) hover:transform-none!" disabled>
+              {t("Add to Wallet")} <span className="text-(--cream)/75 normal-case">{t("Coming soon")}</span>
+            </button>
             {showBooking ? (
               <a className="button bg-(--lime) text-(--ink) hover:bg-(--cream)" href={upcomingEventPosts[0]} target="_blank" rel="noreferrer">
                 {t("View event on Instagram")} <span aria-hidden="true">↗</span>

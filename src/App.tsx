@@ -488,6 +488,14 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
               <p>Innere Aumühlstraße 7, 97076 Würzburg</p>
               <p>{t("Tickets at the door or on Eventbrite")}</p>
               <p>
+                <a className="font-bold underline underline-offset-4" href="https://www.eventbrite.com/mytickets/">
+                  {t("Open my Eventbrite tickets")}
+                </a>
+              </p>
+              <p className="text-sm text-(--cream)/85">
+                {t("Open your Eventbrite ticket in your phone’s browser, then tap Add to Wallet below the QR code to save it to Google Wallet or Apple Wallet.")}
+              </p>
+              <p>
                 {t("VIP table reservations")} · <a className="underline underline-offset-4" href="tel:+4915212049767">+49 1521 2049767</a>
               </p>
             </div>

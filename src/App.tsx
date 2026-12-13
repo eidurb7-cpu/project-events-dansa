@@ -460,6 +460,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean }) {
+  const { language } = useContext(LanguageContext)
   const t = useTranslation()
 
   return (
@@ -512,9 +513,9 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
                 </p>
               </div>
             </details>
-            <button type="button" className="button cursor-not-allowed! bg-white/10 text-(--cream) hover:transform-none!" disabled>
-              {t("Add to Wallet")} <span className="text-(--cream)/75 normal-case">{t("Coming soon")}</span>
-            </button>
+            <a className="inline-flex max-w-full items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lime)" href="/api/google-wallet">
+              <img src={A + `add-to-google-wallet-${language}.svg`} alt={t("Add to Google Wallet")} width={199} height={55} />
+            </a>
             {showBooking ? (
               <a className="button bg-(--lime) text-(--ink) hover:bg-(--cream)" href={upcomingEventPosts[0]} target="_blank" rel="noreferrer">
                 {t("View event on Instagram")} <span aria-hidden="true">↗</span>

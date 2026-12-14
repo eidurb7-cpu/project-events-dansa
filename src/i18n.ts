@@ -25,6 +25,7 @@ const german: Record<string, string> = {
     "Falls sich Apple Kalender auf dem iPhone oder iPad nicht öffnet, öffne diese Seite in Safari.",
   "Save Me a Dance event flyer": "Flyer zum Event Save Me a Dance",
   "Tickets at the door or on Eventbrite": "Tickets an der Abendkasse oder über Eventbrite",
+  "Get tickets on Eventbrite": "Tickets auf Eventbrite kaufen",
   "VIP table reservations": "VIP-Tischreservierungen",
   "View event on Instagram": "Event auf Instagram ansehen",
   "View second post": "Zweiten Beitrag ansehen",

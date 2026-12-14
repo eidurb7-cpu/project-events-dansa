@@ -494,6 +494,9 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
             </div>
           ) : null}
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a className="button bg-(--cream) text-(--ink) hover:bg-(--lime)" href="https://www.eventbrite.de/e/afrobeat-amapiano-dancehall-wurzburg-tickets-2006656057285">
+              {t("Get tickets on Eventbrite")} <span aria-hidden="true">↗</span>
+            </a>
             <details className="relative">
               <summary className="button cursor-pointer list-none bg-(--lime) text-(--ink) hover:bg-(--cream) [&::-webkit-details-marker]:hidden">
                 {t("Add to calendar")} <span aria-hidden="true">▾</span>

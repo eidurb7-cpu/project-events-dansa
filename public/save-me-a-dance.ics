@@ -5,13 +5,14 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:DANSA × MIRAJ: Save Me a Dance
 BEGIN:VEVENT
 UID:save-me-a-dance-20261226@dansa.city
-DTSTAMP:20261213T093929Z
-SEQUENCE:1
+DTSTAMP:20261216T202125Z
+SEQUENCE:2
 DTSTART:20261226T210000Z
 DTEND:20261226T220000Z
 SUMMARY:DANSA × MIRAJ: Save Me a Dance
 LOCATION:Miraj Lounge\, Innere Aumühlstraße 7\, 97076 Würzburg
-DESCRIPTION:DJ Eddy and DJ Rumbafinger. Afrobeats\, Dancehall and Latin.\n
+DESCRIPTION:DJ Eddy\, DJ Rumbafinger\, Larriloca\, DJ Julius\, and Pandah
+  TZ. Afrobeat\, Amapiano\, and Dancehall.\n
  The end time is a calendar placeholder.
 URL:https://www.dansa.city/events
 END:VEVENT

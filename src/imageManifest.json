@@ -980,21 +980,21 @@
     ]
   },
   "/assets/save-me-a-dance-flyer.webp": {
-    "hash": "eff8f0f4ab31ef5a5b74ebb7f4ecf449931a07c3cd6f2a2acd4389ba85ec6a4d",
-    "width": 1000,
-    "height": 1250,
+    "hash": "06981c8792d0dabe589822fa87fc1f37e80d1abfa4637600d6137a7bcbe2df91",
+    "width": 1122,
+    "height": 1402,
     "variants": [
       {
         "width": 480,
-        "src": "/assets/optimized/save-me-a-dance-flyer-480-eff8f0f4ab.webp"
+        "src": "/assets/optimized/save-me-a-dance-flyer-480-06981c8792.webp"
       },
       {
         "width": 960,
-        "src": "/assets/optimized/save-me-a-dance-flyer-960-eff8f0f4ab.webp"
+        "src": "/assets/optimized/save-me-a-dance-flyer-960-06981c8792.webp"
       },
       {
-        "width": 1000,
-        "src": "/assets/optimized/save-me-a-dance-flyer-1000-eff8f0f4ab.webp"
+        "width": 1122,
+        "src": "/assets/optimized/save-me-a-dance-flyer-1122-06981c8792.webp"
       }
     ]
   }

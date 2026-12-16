@@ -45,6 +45,9 @@ const upcomingEventPosts = [
   "https://www.instagram.com/p/Dg2mlvyghL0/",
 ] as const
 
+const upcomingEventDjs = ["DJ Eddy", "DJ Rumbafinger", "Larriloca", "DJ Julius", "Pandah TZ"]
+const upcomingEventMusic = "Afrobeat · Amapiano · Dancehall"
+
 const upcomingEventGoogleCalendarUrl = `https://calendar.google.com/calendar/r/eventedit?${new URLSearchParams({
   action: "TEMPLATE",
   text: "DANSA × MIRAJ: Save Me a Dance",
@@ -52,7 +55,7 @@ const upcomingEventGoogleCalendarUrl = `https://calendar.google.com/calendar/r/e
   stz: "Europe/Berlin",
   etz: "Europe/Berlin",
   location: "Miraj Lounge, Innere Aumühlstraße 7, 97076 Würzburg",
-  details: "DJ Eddy and DJ Rumbafinger. Afrobeats, Dancehall and Latin. The end time is a calendar placeholder.\n\nhttps://www.dansa.city/events",
+  details: `${upcomingEventDjs.join(", ")}. ${upcomingEventMusic}. The end time is a calendar placeholder.\n\nhttps://www.dansa.city/events`,
 })}`
 
 const dansaInstagramAccounts = [
@@ -481,8 +484,8 @@ function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean
           </p>
           <p className="mt-1 text-lg font-bold">Miraj Lounge · Würzburg</p>
           <p className="mt-4 leading-relaxed">
-            DJ Eddy · DJ Rumbafinger<br />
-            Afrobeats · Dancehall · Latin
+            {upcomingEventDjs.join(" \u00b7 ")}<br />
+            {upcomingEventMusic}
           </p>
           {showBooking ? (
             <div className="mt-4 space-y-1">

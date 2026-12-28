@@ -54,6 +54,7 @@ const saveMeADance = {
   alt: { en: "Save Me a Dance event flyer", de: "Flyer zum Event Save Me a Dance" },
   lineup: "DJ Eddy · DJ Rumbafinger · Larriloca · DJ Julius · Pandah TZ",
   music: "Afrobeat · Amapiano · Dancehall",
+  media: true,
 }
 const pastAppearances = [saveMeADance, ...(djEddyStory.appearances ?? [])]
 const amaBenzPastEvents = [
@@ -1121,7 +1122,7 @@ function PastEventCards({
   appearances,
   featured = false,
 }: {
-  appearances: (Pick<NonNullable<ArtistStory["appearances"]>[number], "title" | "date" | "venue" | "image" | "alt"> & { lineup?: string; music?: string })[]
+  appearances: (Pick<NonNullable<ArtistStory["appearances"]>[number], "title" | "date" | "venue" | "image" | "alt"> & { lineup?: string; music?: string; media?: boolean })[]
   featured?: boolean
 }) {
   const t = useTranslation()
@@ -1151,6 +1152,11 @@ function PastEventCards({
             <p>{appearance.venue}</p>
             {appearance.lineup && <p className="font-bold">{appearance.lineup}</p>}
             {appearance.music && <p className="text-sm">{appearance.music}</p>}
+            {appearance.media && (
+              <Link to="/events#save-me-a-dance-media" className="text-link">
+                {t("View event media")} <span aria-hidden="true">↗</span>
+              </Link>
+            )}
             <a
               className="text-link mt-auto pt-2"
               href={A + appearance.image}
@@ -1167,6 +1173,61 @@ function PastEventCards({
   )
 }
 
+function SaveMeADanceMedia() {
+  const t = useTranslation()
+  const artwork = [
+    { image: "save-me-a-dance-full-lineup.webp", title: "Full line-up flyer" },
+    { image: "save-me-a-dance-eddy-artwork.webp", title: "DJ Eddy artwork" },
+    { image: "save-me-a-dance-pandah-artwork.webp", title: "Pandah TZ artwork" },
+    { image: "save-me-a-dance-flyer.webp", title: "Original event flyer" },
+  ]
+  const videos = [
+    { file: "save-me-a-dance-trailer", title: "Save Me a Dance event trailer", ratio: "aspect-square" },
+    { file: "save-me-a-dance-dj-eddy", title: "DJ Eddy promo", ratio: "aspect-[9/16]" },
+  ]
+
+  return (
+    <section className="band bg-(--cream)" aria-labelledby="save-me-a-dance-media">
+      <p className="eyebrow blue">{t("Latest event")}</p>
+      <h2 id="save-me-a-dance-media" className="scroll-mt-24">Save Me a Dance</h2>
+      <p className="mt-2">{t("Promotional videos & artwork")} · <time dateTime="2026-12-26">{t("26 December 2026")}</time> · Würzburg</p>
+      <div className="mt-8 grid items-start gap-6 sm:grid-cols-2">
+        {videos.map(({ file, title, ratio }) => (
+          <figure key={file} className="min-w-0">
+            <video
+              className={`w-full max-h-[34rem] bg-(--ink) object-contain ${ratio}`}
+              controls
+              playsInline
+              preload="none"
+              poster={A + file + "-poster.webp"}
+              aria-label={t(title)}
+            >
+              <source src={`/videos/${file}.mp4`} type="video/mp4" />
+              <a href={`/videos/${file}.mp4`}>{t(title)}</a>
+            </video>
+            <figcaption className="mt-3 font-bold">{t(title)}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {artwork.map(({ image, title }) => (
+          <li key={image} className="min-w-0">
+            <a href={A + image} target="_blank" rel="noreferrer" className="block">
+              <SiteImage
+                src={A + image}
+                alt={t(title)}
+                className="aspect-[3/4] w-full bg-(--ink) object-contain"
+                sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
+              />
+              <span className="text-link mt-3 inline-block">{t(title)} <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function Events() {
   const t = useTranslation()
   const title = t("DANSA Events")
@@ -1177,6 +1238,7 @@ function Events() {
   return (
     <Shell>
       <PageHero eyebrow={t("Event highlights")} title={title} text={description} />
+      <SaveMeADanceMedia />
       <section className="band" aria-labelledby="past-event-lineup">
         <h2 id="past-event-lineup">{t("Past events")}</h2>
         <PastEventCards appearances={pastAppearances} />

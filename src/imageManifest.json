@@ -979,6 +979,36 @@
       }
     ]
   },
+  "/assets/save-me-a-dance-dj-eddy-poster.webp": {
+    "hash": "d4ef5c7f123c53eb3190b2fb9c5e854e34200cc7656e6f46f89fcdcb4e7ee6d4",
+    "width": 480,
+    "height": 854,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/assets/optimized/save-me-a-dance-dj-eddy-poster-480-d4ef5c7f12.webp"
+      }
+    ]
+  },
+  "/assets/save-me-a-dance-eddy-artwork.webp": {
+    "hash": "36156a254ae624d2c674d0d75f02deba2bc8e6cf76b1aabee9da787ebf4bb8ba",
+    "width": 1600,
+    "height": 2133,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/assets/optimized/save-me-a-dance-eddy-artwork-480-36156a254a.webp"
+      },
+      {
+        "width": 960,
+        "src": "/assets/optimized/save-me-a-dance-eddy-artwork-960-36156a254a.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/assets/optimized/save-me-a-dance-eddy-artwork-1440-36156a254a.webp"
+      }
+    ]
+  },
   "/assets/save-me-a-dance-flyer.webp": {
     "hash": "06981c8792d0dabe589822fa87fc1f37e80d1abfa4637600d6137a7bcbe2df91",
     "width": 1122,
@@ -995,6 +1025,55 @@
       {
         "width": 1122,
         "src": "/assets/optimized/save-me-a-dance-flyer-1122-06981c8792.webp"
+      }
+    ]
+  },
+  "/assets/save-me-a-dance-full-lineup.webp": {
+    "hash": "7e1302912c7914b3e5177b27d5431e345c3920262065376bcc05917e8868772c",
+    "width": 1152,
+    "height": 2048,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/assets/optimized/save-me-a-dance-full-lineup-480-7e1302912c.webp"
+      },
+      {
+        "width": 960,
+        "src": "/assets/optimized/save-me-a-dance-full-lineup-960-7e1302912c.webp"
+      },
+      {
+        "width": 1152,
+        "src": "/assets/optimized/save-me-a-dance-full-lineup-1152-7e1302912c.webp"
+      }
+    ]
+  },
+  "/assets/save-me-a-dance-pandah-artwork.webp": {
+    "hash": "e97c5ab4ce7174cca1f60b94c6cd76820f161cd912bd941f77b33da8dc950001",
+    "width": 1600,
+    "height": 2844,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/assets/optimized/save-me-a-dance-pandah-artwork-480-e97c5ab4ce.webp"
+      },
+      {
+        "width": 960,
+        "src": "/assets/optimized/save-me-a-dance-pandah-artwork-960-e97c5ab4ce.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/assets/optimized/save-me-a-dance-pandah-artwork-1440-e97c5ab4ce.webp"
+      }
+    ]
+  },
+  "/assets/save-me-a-dance-trailer-poster.webp": {
+    "hash": "5a9ddbb5405713ee71cdfc7fa07b25207f729f30855346327ec9f80425700914",
+    "width": 480,
+    "height": 480,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/assets/optimized/save-me-a-dance-trailer-poster-480-5a9ddbb540.webp"
       }
     ]
   }

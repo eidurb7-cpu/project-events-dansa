@@ -979,17 +979,6 @@
       }
     ]
   },
-  "/assets/save-me-a-dance-dj-eddy-poster.webp": {
-    "hash": "d4ef5c7f123c53eb3190b2fb9c5e854e34200cc7656e6f46f89fcdcb4e7ee6d4",
-    "width": 480,
-    "height": 854,
-    "variants": [
-      {
-        "width": 480,
-        "src": "/assets/optimized/save-me-a-dance-dj-eddy-poster-480-d4ef5c7f12.webp"
-      }
-    ]
-  },
   "/assets/save-me-a-dance-eddy-artwork.webp": {
     "hash": "36156a254ae624d2c674d0d75f02deba2bc8e6cf76b1aabee9da787ebf4bb8ba",
     "width": 1600,

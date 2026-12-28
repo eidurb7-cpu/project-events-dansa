@@ -1183,15 +1183,14 @@ function SaveMeADanceMedia() {
   ]
   const videos = [
     { file: "save-me-a-dance-trailer", title: "Save Me a Dance event trailer", ratio: "aspect-square" },
-    { file: "save-me-a-dance-dj-eddy", title: "DJ Eddy promo", ratio: "aspect-[9/16]" },
   ]
 
   return (
     <section className="band bg-(--cream)" aria-labelledby="save-me-a-dance-media">
       <p className="eyebrow blue">{t("Latest event")}</p>
       <h2 id="save-me-a-dance-media" className="scroll-mt-24">Save Me a Dance</h2>
-      <p className="mt-2">{t("Promotional videos & artwork")} · <time dateTime="2026-12-26">{t("26 December 2026")}</time> · Würzburg</p>
-      <div className="mt-8 grid items-start gap-6 sm:grid-cols-2">
+      <p className="mt-2">{t("Event trailer & artwork")} · <time dateTime="2026-12-26">{t("26 December 2026")}</time> · Würzburg</p>
+      <div className="mt-8 max-w-xl">
         {videos.map(({ file, title, ratio }) => (
           <figure key={file} className="min-w-0">
             <video

@@ -54,13 +54,14 @@ const saveMeADance = {
   alt: { en: "Save Me a Dance event flyer", de: "Flyer zum Event Save Me a Dance" },
   lineup: "DJ Eddy · DJ Rumbafinger · Larriloca · DJ Julius · Pandah TZ",
   music: "Afrobeat · Amapiano · Dancehall",
+  hours: "22:00",
   media: true,
 }
 const pastAppearances = [saveMeADance, ...(djEddyStory.appearances ?? [])]
 const amaBenzPastEvents = [
-  "City Dance Festival 2026",
-  "Afro & Amapiano Open Air in Ludwigsburg",
-  "AmaBenz at mein SCHLOSSPLATZ",
+  { title: "City Dance Festival 2026", date: "5–6 June 2026", venue: "Öschi Urban Sports Area, Stuttgart", music: "Afro · Amapiano · Hip-Hop · Popping · House", href: "https://amabenzstuttgart.de/amapiano-events" },
+  { title: "Afro & Amapiano Open Air in Ludwigsburg", venue: "Ludwigsburg", music: "Afro · Amapiano", href: "https://amabenzstuttgart.de/amapiano-events" },
+  { title: "AmaBenz at mein SCHLOSSPLATZ", venue: "Stuttgart", lineup: "Tony Slay", music: "Amapiano", href: "https://amabenzstuttgart.de/mein-schlossplatz-festival" },
 ]
 
 type Artist = {
@@ -1122,7 +1123,7 @@ function PastEventCards({
   appearances,
   featured = false,
 }: {
-  appearances: (Pick<NonNullable<ArtistStory["appearances"]>[number], "title" | "date" | "venue" | "image" | "alt"> & { lineup?: string; music?: string; media?: boolean })[]
+  appearances: (Pick<NonNullable<ArtistStory["appearances"]>[number], "title" | "date" | "venue" | "image" | "alt" | "hours" | "lineup" | "music"> & { media?: boolean })[]
   featured?: boolean
 }) {
   const t = useTranslation()
@@ -1135,23 +1136,31 @@ function PastEventCards({
   })
 
   return (
-    <ul className={`mt-8 grid gap-5 sm:grid-cols-2 ${featured ? "max-w-4xl" : "xl:grid-cols-4"}`}>
+    <ul className={`mt-8 grid gap-6 ${featured ? "max-w-4xl sm:grid-cols-2" : "lg:grid-cols-2"}`}>
       {appearances.map((appearance) => (
-        <li key={appearance.image} className="flex min-w-0 flex-col bg-(--lav)">
-          <SiteImage
-            src={A + appearance.image}
-            alt={appearance.alt[language]}
-            className="aspect-[4/5] max-h-96 w-full bg-(--ink) object-contain"
-            sizes={featured ? "(max-width: 639px) 100vw, 27rem" : "(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"}
-          />
-          <div className="flex flex-1 flex-col items-start gap-3 p-5">
-            <time className="text-sm font-bold text-(--blue)" dateTime={appearance.date}>
-              {dateFormat.format(new Date(`${appearance.date}T12:00:00Z`))}
-            </time>
-            <h3>{appearance.title}</h3>
-            <p>{appearance.venue}</p>
-            {appearance.lineup && <p className="font-bold">{appearance.lineup}</p>}
-            {appearance.music && <p className="text-sm">{appearance.music}</p>}
+        <li key={appearance.image} className={`grid min-w-0 bg-(--lav) ${featured ? "grid-rows-[auto_1fr]" : "sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"}`}>
+          <a href={A + appearance.image} target="_blank" rel="noreferrer" className="flex items-center justify-center bg-(--ink)" aria-label={`${t("View original flyer")} (${appearance.title})`}>
+            <SiteImage
+              src={A + appearance.image}
+              alt={appearance.alt[language]}
+              className="aspect-[4/5] max-h-96 w-full bg-(--ink) object-contain"
+              sizes={featured ? "(max-width: 639px) 100vw, 27rem" : "(max-width: 639px) 100vw, (max-width: 1023px) 40vw, 20vw"}
+            />
+          </a>
+          <div className="flex min-w-0 flex-col items-start gap-4 p-5 md:p-6">
+            <h3 className="leading-tight">{appearance.title}</h3>
+            <dl className="grid w-full gap-3 text-sm">
+              <div>
+                <dt className="font-bold uppercase text-(--blue)">{t("Date")}</dt>
+                <dd><time dateTime={appearance.date}>{dateFormat.format(new Date(`${appearance.date}T12:00:00Z`))}</time>{appearance.hours && <> · {appearance.hours}</>}</dd>
+              </div>
+              <div>
+                <dt className="font-bold uppercase text-(--blue)">{t("Venue")}</dt>
+                <dd>{appearance.venue}</dd>
+              </div>
+              {appearance.lineup && <div><dt className="font-bold uppercase text-(--blue)">{t("The lineup")}</dt><dd>{appearance.lineup}</dd></div>}
+              {appearance.music && <div><dt className="font-bold uppercase text-(--blue)">{t("Music")}</dt><dd>{appearance.music}</dd></div>}
+            </dl>
             {appearance.media && (
               <Link to="/events#save-me-a-dance-media" className="text-link">
                 {t("View event media")} <span aria-hidden="true">↗</span>
@@ -1282,8 +1291,15 @@ function Events() {
         <h2 id="amabenz-events" className="scroll-mt-24">{t("AmaBenz Stuttgart events")}</h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-3">
           {amaBenzPastEvents.map((event) => (
-            <li key={event} className="bg-(--cream) p-5">
-              <h3>{event}</h3>
+            <li key={event.title} className="flex min-w-0 flex-col gap-4 bg-(--cream) p-5">
+              <h3 className="leading-tight">{event.title}</h3>
+              <dl className="grid gap-3 text-sm">
+                {event.date && <div><dt className="font-bold uppercase text-(--blue)">{t("Date")}</dt><dd>{t(event.date)}</dd></div>}
+                <div><dt className="font-bold uppercase text-(--blue)">{t("Venue")}</dt><dd>{event.venue}</dd></div>
+                {event.lineup && <div><dt className="font-bold uppercase text-(--blue)">{t("The lineup")}</dt><dd>{event.lineup}</dd></div>}
+                <div><dt className="font-bold uppercase text-(--blue)">{t("Music")}</dt><dd>{event.music}</dd></div>
+              </dl>
+              <a className="text-link mt-auto pt-2" href={event.href} target="_blank" rel="noreferrer">{t("View event")} <span aria-hidden="true">↗</span></a>
             </li>
           ))}
         </ul>

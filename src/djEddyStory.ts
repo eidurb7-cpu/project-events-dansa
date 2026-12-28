@@ -70,6 +70,8 @@ export const djEddyStory: ArtistStory = {
       venue: "Mirage Lounge",
       image: "dj-eddy-mirage-lounge-may-2026.png",
       hours: "21:00",
+      lineup: "DJ Eddy",
+      music: "R&B · Hip-Hop · Latin · Dancehall",
       alt: {
         en: "Gold Mirage Lounge flyer featuring DJ Eddy, Saturday 9 May from 21:00, with R&B, Hip-Hop, Latin and Dancehall",
         de: "Goldener Mirage-Lounge-Flyer mit DJ Eddy, Samstag, 9. Mai, ab 21:00 Uhr, mit R&B, Hip-Hop, Latin und Dancehall",
@@ -86,7 +88,9 @@ export const djEddyStory: ArtistStory = {
       },
       title: "FLEX Samstag",
       date: "2026-07-04",
-      venue: "Main Suites Hotel / Frankfurt am Main",
+      venue: "Main Suites Hotel / Karpfenweg 26, 60327 Frankfurt am Main",
+      hours: "21:00",
+      lineup: "Eddy the DJ · DJ Swiper",
       image: "dj-eddy-flex-samstag.png",
       description: {
         en: "Eddy the DJ / DJ Swiper. A reference from DJ Eddy’s own artist-site archive, not a DANSA event listing.",
@@ -99,6 +103,7 @@ export const djEddyStory: ArtistStory = {
       venue: "Mississippi Queen / Donaustraße 40, 90451 Nürnberg",
       image: "dj-eddy-single-boat-party-may-2026.png",
       hours: "22:00–05:00",
+      lineup: "DJ Eddy",
       alt: {
         en: "The Hottest Single Boat Party flyer featuring DJ Eddy, Saturday 30 May at Mississippi Queen in Nuremberg",
         de: "Flyer zu The Hottest Single Boat Party mit DJ Eddy, Samstag, 30. Mai, auf der Mississippi Queen in Nürnberg",
@@ -114,6 +119,7 @@ export const djEddyStory: ArtistStory = {
       venue: "Mississippi Queen / Donaustraße 40, 90451 Nürnberg",
       image: "dj-eddy-all-black-boat-party-october-2026.png",
       hours: "22:00",
+      lineup: "DJ Eddy",
       alt: {
         en: "The Hottest All Black Boat Party flyer featuring DJ Eddy, Saturday 3 October at Mississippi Queen in Nuremberg",
         de: "Flyer zu The Hottest All Black Boat Party mit DJ Eddy, Samstag, 3. Oktober, auf der Mississippi Queen in Nürnberg",

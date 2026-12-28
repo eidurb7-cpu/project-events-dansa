@@ -14,6 +14,8 @@ const german: Record<string, string> = {
   "Past events": "Vergangene Events",
   "Latest event": "Letztes Event",
   "Past event": "Vergangenes Event",
+  "5–6 June 2026": "5.–6. Juni 2026",
+  "View event": "Event ansehen",
   "View event media": "Eventmedien ansehen",
   "Event trailer & artwork": "Eventtrailer & Artwork",
   "26 December 2026": "26. Dezember 2026",

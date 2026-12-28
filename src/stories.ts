@@ -19,6 +19,8 @@ export type ArtistStory = {
     description: LocalizedCopy
     alt: LocalizedCopy
     hours?: string
+    lineup?: string
+    music?: string
   }[]
   sources?: {
     label: string

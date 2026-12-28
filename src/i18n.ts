@@ -13,6 +13,7 @@ const german: Record<string, string> = {
   "Find your rhythm.": "Finde deinen Rhythmus.",
   "Past events": "Vergangene Events",
   "Latest event": "Letztes Event",
+  "Past event": "Vergangenes Event",
   "View event media": "Eventmedien ansehen",
   "Event trailer & artwork": "Eventtrailer & Artwork",
   "26 December 2026": "26. Dezember 2026",

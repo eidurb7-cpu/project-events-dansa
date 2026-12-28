@@ -1176,46 +1176,82 @@ function PastEventCards({
 function SaveMeADanceMedia() {
   const t = useTranslation()
   const artwork = [
-    { image: "save-me-a-dance-full-lineup.webp", title: "Full line-up flyer" },
     { image: "save-me-a-dance-eddy-artwork.webp", title: "DJ Eddy artwork" },
     { image: "save-me-a-dance-pandah-artwork.webp", title: "Pandah TZ artwork" },
-    { image: "save-me-a-dance-flyer.webp", title: "Original event flyer" },
-  ]
-  const videos = [
-    { file: "save-me-a-dance-trailer", title: "Save Me a Dance event trailer", ratio: "aspect-square" },
+    { image: saveMeADance.image, title: "Original event flyer" },
   ]
 
   return (
     <section className="band bg-(--cream)" aria-labelledby="save-me-a-dance-media">
       <p className="eyebrow blue">{t("Latest event")}</p>
-      <h2 id="save-me-a-dance-media" className="scroll-mt-24">Save Me a Dance</h2>
-      <p className="mt-2">{t("Event trailer & artwork")} · <time dateTime="2026-12-26">{t("26 December 2026")}</time> · Würzburg</p>
-      <div className="mt-8 max-w-xl">
-        {videos.map(({ file, title, ratio }) => (
-          <figure key={file} className="min-w-0">
+      <h2 id="save-me-a-dance-media" className="scroll-mt-24">{saveMeADance.title}</h2>
+      <div className="mt-8 grid items-center gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
+        <a href={A + "save-me-a-dance-full-lineup.webp"} target="_blank" rel="noreferrer" className="mx-auto block w-full max-w-sm">
+          <figure>
+            <SiteImage
+              src={A + "save-me-a-dance-full-lineup.webp"}
+              alt={t("Full line-up flyer")}
+              className="w-full"
+              sizes="(max-width: 639px) 100vw, 24rem"
+            />
+            <figcaption className="text-link mt-3">{t("Full line-up flyer")} <span aria-hidden="true">↗</span></figcaption>
+          </figure>
+        </a>
+        <div className="min-w-0">
+          <p className="eyebrow blue">{t("Event details")}</p>
+          <dl className="divide-y divide-(--ink)/15 border-y border-(--ink)/15">
+            <div className="grid gap-1 py-4">
+              <dt className="text-sm font-bold uppercase">{t("Date")}</dt>
+              <dd className="text-xl font-bold"><time dateTime="2026-12-26T22:00:00+01:00">{t("Saturday, 26 December 2026 · 22:00")}</time></dd>
+            </div>
+            <div className="grid gap-1 py-4">
+              <dt className="text-sm font-bold uppercase">{t("Venue")}</dt>
+              <dd className="text-xl font-bold">Miraj Lounge</dd>
+              <dd>Innere Aumühlstraße 7, Würzburg, Germany</dd>
+            </div>
+            <div className="grid gap-2 py-4">
+              <dt className="text-sm font-bold uppercase">{t("The lineup")}</dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {saveMeADance.lineup.split(" · ").map((artist) => (
+                    <li key={artist} className="bg-(--lav) px-3 py-2 font-bold">{artist}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4">
+              <dt className="text-sm font-bold uppercase">{t("Music")}</dt>
+              <dd>{saveMeADance.music}</dd>
+            </div>
+          </dl>
+          <p className="mt-5 text-sm font-bold text-(--blue)">{t("Past event")}</p>
+        </div>
+      </div>
+      <h3 className="mt-14">{t("Event trailer & artwork")}</h3>
+      <ul className="mt-5 grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <li className="min-w-0">
+          <figure>
             <video
-              className={`w-full max-h-[34rem] bg-(--ink) object-contain ${ratio}`}
+              className="aspect-[4/5] w-full bg-(--ink) object-contain"
               controls
               playsInline
               preload="none"
-              poster={A + file + "-poster.webp"}
-              aria-label={t(title)}
+              poster={A + "save-me-a-dance-trailer-poster.webp"}
+              aria-label={t("Save Me a Dance event trailer")}
             >
-              <source src={`/videos/${file}.mp4`} type="video/mp4" />
-              <a href={`/videos/${file}.mp4`}>{t(title)}</a>
+              <source src="/videos/save-me-a-dance-trailer.mp4" type="video/mp4" />
+              <a href="/videos/save-me-a-dance-trailer.mp4">{t("Save Me a Dance event trailer")}</a>
             </video>
-            <figcaption className="mt-3 font-bold">{t(title)}</figcaption>
+            <figcaption className="mt-3 font-bold">{t("Save Me a Dance event trailer")}</figcaption>
           </figure>
-        ))}
-      </div>
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        </li>
         {artwork.map(({ image, title }) => (
           <li key={image} className="min-w-0">
             <a href={A + image} target="_blank" rel="noreferrer" className="block">
               <SiteImage
                 src={A + image}
                 alt={t(title)}
-                className="aspect-[3/4] w-full bg-(--ink) object-contain"
+                className="aspect-[4/5] w-full bg-(--ink) object-contain"
                 sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
               />
               <span className="text-link mt-3 inline-block">{t(title)} <span aria-hidden="true">↗</span></span>
@@ -1240,7 +1276,7 @@ function Events() {
       <SaveMeADanceMedia />
       <section className="band" aria-labelledby="past-event-lineup">
         <h2 id="past-event-lineup">{t("Past events")}</h2>
-        <PastEventCards appearances={pastAppearances} />
+        <PastEventCards appearances={pastAppearances.filter((appearance) => appearance !== saveMeADance)} />
       </section>
       <section className="band bg-(--lav)" aria-labelledby="amabenz-events">
         <h2 id="amabenz-events" className="scroll-mt-24">{t("AmaBenz Stuttgart events")}</h2>

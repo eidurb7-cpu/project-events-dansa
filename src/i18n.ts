@@ -30,8 +30,8 @@ const german: Record<string, string> = {
   "View event on Instagram": "Event auf Instagram ansehen",
   "View second post": "Zweiten Beitrag ansehen",
   "View all past events": "Alle vergangenen Events ansehen",
-  "Find our upcoming event and revisit past nights with the DANSA team and AmaBenz Stuttgart.":
-    "Entdecke unser kommendes Event und blicke auf vergangene Abende mit dem DANSA-Team und AmaBenz Stuttgart zurück.",
+  "Revisit past nights with the DANSA team and AmaBenz Stuttgart.":
+    "Blicke auf vergangene Abende mit dem DANSA-Team und AmaBenz Stuttgart zurück.",
   "AmaBenz Stuttgart events": "Events von AmaBenz Stuttgart",
   "Explore the AmaBenz event archive": "Das AmaBenz-Eventarchiv entdecken",
   "Event Organizer / Lead in Tech & Sound": "Eventorganisation / Lead in Tech & Sound",

@@ -40,31 +40,22 @@ import { usePageMetadata } from "./usePageMetadata"
 
 const A = "/assets/"
 
-const upcomingEventPosts = [
-  "https://www.instagram.com/p/Dg2hgrqAjoJ/",
-  "https://www.instagram.com/p/Dg2mlvyghL0/",
-] as const
-
-const upcomingEventDjs = ["DJ Eddy", "DJ Rumbafinger", "Larriloca", "DJ Julius", "Pandah TZ"]
-const upcomingEventMusic = "Afrobeat · Amapiano · Dancehall"
-
-const upcomingEventGoogleCalendarUrl = `https://calendar.google.com/calendar/r/eventedit?${new URLSearchParams({
-  action: "TEMPLATE",
-  text: "DANSA × MIRAJ: Save Me a Dance",
-  dates: "20261226T210000Z/20261226T220000Z",
-  stz: "Europe/Berlin",
-  etz: "Europe/Berlin",
-  location: "Miraj Lounge, Innere Aumühlstraße 7, 97076 Würzburg",
-  details: `${upcomingEventDjs.join(", ")}. ${upcomingEventMusic}. The end time is a calendar placeholder.\n\nhttps://www.dansa.city/events`,
-})}`
-
 const dansaInstagramAccounts = [
   { label: "DANSA", handle: "dansa.events" },
   { label: "Charts", handle: "dansa.charts" },
   { label: "Afrobeats", handle: "dansa.afrobeats" },
 ]
 
-const pastAppearances = djEddyStory.appearances ?? []
+const saveMeADance = {
+  title: "Save Me a Dance",
+  date: "2026-12-26",
+  venue: "Miraj Lounge / Würzburg",
+  image: "save-me-a-dance-flyer.webp",
+  alt: { en: "Save Me a Dance event flyer", de: "Flyer zum Event Save Me a Dance" },
+  lineup: "DJ Eddy · DJ Rumbafinger · Larriloca · DJ Julius · Pandah TZ",
+  music: "Afrobeat · Amapiano · Dancehall",
+}
+const pastAppearances = [saveMeADance, ...(djEddyStory.appearances ?? [])]
 const amaBenzPastEvents = [
   "City Dance Festival 2026",
   "Afro & Amapiano Open Air in Ludwigsburg",
@@ -462,97 +453,6 @@ function Shell({ children }: { children: React.ReactNode }) {
   )
 }
 
-function UpcomingEventSpotlight({ showBooking = false }: { showBooking?: boolean }) {
-  const { language } = useContext(LanguageContext)
-  const t = useTranslation()
-
-  return (
-    <aside
-      aria-labelledby="upcoming-event-title"
-      className="bg-linear-to-br from-[#360609] to-[#740c12] px-[4vw] py-8 text-(--cream) max-[760px]:px-5 sm:py-12"
-    >
-      <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-12">
-        <div>
-          <p className="mb-3 text-xs font-bold tracking-widest text-(--lime) uppercase">
-            {t("Upcoming event")} · DANSA × MIRAJ
-          </p>
-          <p id="upcoming-event-title" className="max-w-[9ch] text-[clamp(2.7rem,8vw,7.5rem)] leading-[.9] font-black tracking-tight uppercase">
-            Save Me a Dance
-          </p>
-          <p className="mt-5 text-lg font-bold text-(--lime)">
-            <time dateTime="2026-12-26T22:00:00+01:00">{t("Saturday, 26 December 2026 · 22:00")}</time>
-          </p>
-          <p className="mt-1 text-lg font-bold">Miraj Lounge · Würzburg</p>
-          <p className="mt-4 leading-relaxed">
-            {upcomingEventDjs.join(" \u00b7 ")}<br />
-            {upcomingEventMusic}
-          </p>
-          {showBooking ? (
-            <div className="mt-4 space-y-1">
-              <p>Innere Aumühlstraße 7, 97076 Würzburg</p>
-              <p>{t("Tickets at the door or on Eventbrite")}</p>
-              <p>
-                {t("VIP table reservations")} · <a className="underline underline-offset-4" href="tel:+4915212049767">+49 1521 2049767</a>
-              </p>
-            </div>
-          ) : null}
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a className="button bg-(--cream) text-(--ink) hover:bg-(--lime)" href="https://www.eventbrite.de/e/afrobeat-amapiano-dancehall-wurzburg-tickets-2006656057285">
-              {t("Get tickets on Eventbrite")} <span aria-hidden="true">↗</span>
-            </a>
-            <details className="relative">
-              <summary className="button cursor-pointer list-none bg-(--lime) text-(--ink) hover:bg-(--cream) [&::-webkit-details-marker]:hidden">
-                {t("Add to calendar")} <span aria-hidden="true">▾</span>
-              </summary>
-              <div className="absolute left-0 top-full z-20 mt-2 w-max rounded-md bg-(--cream) p-1 text-(--ink) shadow-lg">
-                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={upcomingEventGoogleCalendarUrl}>
-                  {t("Google Calendar")}
-                </a>
-                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href="webcal://www.dansa.city/save-me-a-dance.ics">
-                  {t("Apple Calendar (subscribe)")}
-                </a>
-                <a className="block rounded px-3 py-3 text-sm font-bold hover:bg-(--lime) focus-visible:bg-(--lime)" href={`${import.meta.env.BASE_URL}save-me-a-dance.ics`} data-native-navigation="">
-                  {t("Calendar file (.ics)")}
-                </a>
-                <p className="max-w-56 px-3 py-2 text-xs">
-                  {t("If Apple Calendar doesn’t open on iPhone or iPad, open this page in Safari.")}
-                </p>
-              </div>
-            </details>
-            <a className="inline-flex max-w-full items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lime)" href="/api/google-wallet" data-native-navigation="">
-              <img src={A + `add-to-google-wallet-${language}.svg`} alt={t("Add to Google Wallet")} width={199} height={55} />
-            </a>
-            {showBooking ? (
-              <a className="button bg-(--lime) text-(--ink) hover:bg-(--cream)" href={upcomingEventPosts[0]} target="_blank" rel="noreferrer">
-                {t("View event on Instagram")} <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <Link to="/events" className="button bg-(--lime) text-(--ink) hover:bg-(--cream)">
-                {t("Event details")} <span aria-hidden="true">↗</span>
-              </Link>
-            )}
-            <a
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold underline underline-offset-4"
-              href={showBooking ? upcomingEventPosts[1] : upcomingEventPosts[0]}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t(showBooking ? "View second post" : "View event on Instagram")} <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-        <SiteImage
-          src={A + "save-me-a-dance-flyer.webp"}
-          alt={t("Save Me a Dance event flyer")}
-          sizes="(max-width: 459px) 90vw, 420px"
-          fetchPriority="high"
-          className="mx-auto h-auto w-full max-w-[420px] border border-white/20 shadow-2xl"
-        />
-      </div>
-    </aside>
-  )
-}
-
 function Home() {
   const t = useTranslation()
 
@@ -566,7 +466,6 @@ function Home() {
 
   return (
     <Shell>
-      <UpcomingEventSpotlight />
       <section className="hero">
         <div className="hero-title-row">
           <div className="hero-word">DANSA</div>
@@ -1222,7 +1121,7 @@ function PastEventCards({
   appearances,
   featured = false,
 }: {
-  appearances: NonNullable<ArtistStory["appearances"]>
+  appearances: (Pick<NonNullable<ArtistStory["appearances"]>[number], "title" | "date" | "venue" | "image" | "alt"> & { lineup?: string; music?: string })[]
   featured?: boolean
 }) {
   const t = useTranslation()
@@ -1250,6 +1149,8 @@ function PastEventCards({
             </time>
             <h3>{appearance.title}</h3>
             <p>{appearance.venue}</p>
+            {appearance.lineup && <p className="font-bold">{appearance.lineup}</p>}
+            {appearance.music && <p className="text-sm">{appearance.music}</p>}
             <a
               className="text-link mt-auto pt-2"
               href={A + appearance.image}
@@ -1269,13 +1170,12 @@ function PastEventCards({
 function Events() {
   const t = useTranslation()
   const title = t("DANSA Events")
-  const description = t("Find our upcoming event and revisit past nights with the DANSA team and AmaBenz Stuttgart.")
+  const description = t("Revisit past nights with the DANSA team and AmaBenz Stuttgart.")
 
   usePageMetadata(`${title} | DANSA`, description)
 
   return (
     <Shell>
-      <UpcomingEventSpotlight showBooking />
       <PageHero eyebrow={t("Event highlights")} title={title} text={description} />
       <section className="band" aria-labelledby="past-event-lineup">
         <h2 id="past-event-lineup">{t("Past events")}</h2>
